@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 9 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 25/11/2026  
+Day 1 – Day 10 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 26/11/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -129,3 +129,22 @@ Quick notes on the commands I actually used so I don't have to guess later.
 84. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 009 commands"` - Stages and commits the updated cheatsheet
 85. `echo "- Day 009: Stash" >> log.md && git add log.md && git commit -m "chore(log): complete day 009"` - Appends Day 9 to `log.md`, stages it, and commits the log entry
 86. `git push` - Pushes all local commits on the branch to GitHub so the contribution graph updates
+
+---
+
+## Day 10 — Stash with names, new files and backups
+
+87. `echo "base" > lab/day010.txt` - Writes `"base"` into `lab/day010.txt` (`>` creates the file, or replaces what it had)
+88. `git add lab/day010.txt` - Puts the current version of `lab/day010.txt` into the staging area, the box for your next commit
+89. `git commit -m "feat(lab): add base file for stash options"` - Saves what is staged as a commit with the message `"feat(lab): add base file for stash options"`
+90. `echo "tracked change" >> lab/day010.txt` - Adds the line `"tracked change"` to the end of `lab/day010.txt` (`>>` keeps what is there)
+91. `git stash` - Takes your uncommitted changes to tracked files, saves them on a shelf, and makes your folder clean again
+92. `git status -s` - Lists each changed file on one line with a two-letter code: `??` new and not tracked, `A` added, `M` modified, `D` deleted
+93. `git stash pop` - Puts the newest stash back into your files and removes it from the shelf
+94. `git stash push -u -m "day 010: both files"` - Shelves your changes, including new untracked files (`-u`), with a label (`-m`) so you know what it was
+95. `git stash list` - Lists your stashes, newest as `stash@{0}`
+96. `git stash show -p` - Shows the full changes (`-p` = patch) saved in the newest stash
+97. `git stash apply` - Puts the newest stash back into your files but keeps it on the shelf too
+98. `git add lab/day010.txt lab/day010-new.txt` - Puts the current version of `lab/day010.txt` and `lab/day010-new.txt` into the staging area, the box for your next commit
+99. `git stash drop` - Deletes the newest stash from the shelf
+100.  `echo "pop removes the stash, apply keeps it" > lab/day010-rule.txt` - Writes the rule `"pop removes the stash, apply keeps it"` into `lab/day010-rule.txt` (`>` creates the file, or replaces what it had)
