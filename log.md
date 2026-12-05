@@ -8,3 +8,4 @@
 - Day 007: Create a merge conflict and solve it
 - Day 008: Cancel a merge, or take one side
 - Day 009: Stash
+- Day 010: Stash with names, new files and backups
