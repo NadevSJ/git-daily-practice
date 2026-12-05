@@ -1,0 +1,1 @@
+pop removes the stash, apply keeps it
