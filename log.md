@@ -9,3 +9,4 @@
 - Day 008: Cancel a merge, or take one side
 - Day 009: Stash
 - Day 010: Stash with names, new files and backups
+- Day 011: drill day
