@@ -10,3 +10,4 @@
 - Day 009: Stash
 - Day 010: Stash with names, new files and backups
 - Day 011: drill day
+- Day 012: mini-project
