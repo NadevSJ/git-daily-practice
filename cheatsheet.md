@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 10 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 26/11/2026  
+Day 1 – Day 12 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 08/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -148,3 +148,38 @@ Quick notes on the commands I actually used so I don't have to guess later.
 98. `git add lab/day010.txt lab/day010-new.txt` - Puts the current version of `lab/day010.txt` and `lab/day010-new.txt` into the staging area, the box for your next commit
 99. `git stash drop` - Deletes the newest stash from the shelf
 100.  `echo "pop removes the stash, apply keeps it" > lab/day010-rule.txt` - Writes the rule `"pop removes the stash, apply keeps it"` into `lab/day010-rule.txt` (`>` creates the file, or replaces what it had)
+
+---
+
+## Day 11 — Memory drill day: zero-look recall & speed round
+
+101. `mkdir -p drills && code drills/day011-a.md` - Creates the `drills` folder if needed (`-p`) and opens `drills/day011-a.md` in VS Code to recall Day 7 merge conflict commands from memory
+102. `git add drills/day011-a.md && git commit -m "docs(drill): write the day 007 commands from memory"` - Stages and commits the initial zero-look recall of Day 7 commands and conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+103. `git add drills/day011-a.md && git commit -m "fix(drill): correct my day 007 notes"` - Stages and commits the corrected Day 7 recall notes after checking against the reference
+104. `code drills/day011-b.md` - Opens `drills/day011-b.md` in VS Code to recall Day 3 merge commit and history graph commands from memory
+105. `git add drills/day011-b.md && git commit -m "docs(drill): write the day 003 commands from memory"` - Stages and commits the initial zero-look recall of Day 3 commands, `--no-edit`, and fast-forward vs. merge commit behavior
+106. `git add drills/day011-b.md && git commit -m "fix(drill): correct my day 003 notes"` - Stages and commits the corrected Day 3 recall notes after checking against the reference
+107. `git switch -c drill/day011` - Creates and switches to the `drill/day011` branch for the timed speed round
+108. `echo "speed drill complete" > drills/day011-speed.txt && git add drills/day011-speed.txt && git commit -m "feat(drill): speed round day 011"` - Creates, stages, and commits the speed-round drill file on `drill/day011`
+109. `git switch main && git merge drill/day011 --no-edit && git branch -d drill/day011` - Switches back to `main`, merges `drill/day011`, and deletes the merged drill branch in under 3 minutes
+110. `echo "- Day 011: memory drill" >> log.md && git add log.md && git commit -m "chore(log): complete day 011"` - Appends Day 11 to `log.md`, stages it, and commits the completion line
+111. `git push` - Pushes all Day 11 commits up to `origin/main` so every contribution appears on GitHub
+
+---
+
+## Day 12 — Week 02 mini-project: two people, one file
+
+112. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the latest remote changes before starting the mini-project
+113. `mkdir -p projects/week02` - Creates the `projects/week02` directory for the Week 02 mini-project files
+114. `git add . && git commit -m "feat(week02): add menu file"` - Stages and commits the initial 3-dish `projects/week02/menu.txt` baseline on `main`
+115. `git switch -c feat/menu-prices` - Creates and switches to `feat/menu-prices` to add prices to every dish on a separate branch
+116. `git add . && git commit -m "feat(week02): add prices on the branch"` - Stages and commits the priced menu items on `feat/menu-prices`
+117. `git switch main` - Switches back to `main` to make a competing edit on dish 2 (`2. Lasagna`)
+118. `git add . && git commit -m "feat(week02): replace second dish on main"` - Commits the updated dish 2 on `main` so `main` and `feat/menu-prices` diverge on the same line
+119. `git merge feat/menu-prices` - Merges `feat/menu-prices` into `main`, pausing on a merge conflict where both branches edited dish 2
+120. `git add . && git commit -m "fix(week02): resolve menu conflict"` - Stages the resolved `projects/week02/menu.txt` (keeping the new dish with its price and no conflict markers) and commits the merge resolution
+121. `git branch -d feat/menu-prices` - Safely deletes the local `feat/menu-prices` branch after merging into `main`
+122. `git stash push -m "week02: fourth dish draft"` - Shelves the uncommitted 4th dish edit in `projects/week02/menu.txt` with a descriptive label so the working tree is clean
+123. `git add . && git commit -m "feat(week02): add opening hours"` - Stages and commits `projects/week02/opening-hours.txt` while the 4th dish draft is stashed
+124. `git stash pop && git add . && git commit -m "feat(week02): add the fourth dish from the stash"` - Restores the stashed 4th dish draft, removes it from the stash stack, adds its price, and commits it
+125. `mkdir -p notes && code notes/week02-project.md && git add notes/week02-project.md && git commit -m "docs(notes): week 02 project notes"` - Opens `notes/week02-project.md` in VS Code to document what was built, commands needed, and lessons learned, then stages and commits it
