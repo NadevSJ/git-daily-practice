@@ -1,5 +1,5 @@
 Week 02 mini-project in git-daily-practice
-Date - 28/11/2026
+Date - 08/12/2026
 
 The Project - two people, one file
 
