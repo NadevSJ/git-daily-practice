@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 12 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 08/12/2026  
+Day 1 – Day 13 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 10/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -87,7 +87,7 @@ Quick notes on the commands I actually used so I don't have to guess later.
 52. `git switch main` - Moves you onto the `main` branch
 53. `git merge lab/day007-conflict` - Brings the commits of the branch `lab/day007-conflict` into the branch you are on (pausing with a conflict when both sides edit the same line)
 54. `git status` - Tells you which branch you are on and lists files in three groups: staged (green, will go into the next commit), changed but not staged (red) and untracked (new files Git does not know yet)
-55. `cat lab/day007.txt` - Prints the whole content of `lab/day007.txt` in the terminal
+55. `cat lab/day007.txt` - Prints the whole content of `lab/day007.txt` in the terminal (including `<<<<<<<`, `=======`, and `>>>>>>>` conflict markers when conflicted)
 56. `git log --oneline --graph -5` - Shows the history: one line per commit (short ID and message), branch lines drawn on the left, showing where branches split and join, only the latest 5 commits
 57. `git branch -d lab/day007-conflict` - Deletes the branch name `lab/day007-conflict` on your laptop
 
@@ -104,7 +104,7 @@ Quick notes on the commands I actually used so I don't have to guess later.
 64. `git merge lab/day008-sides` - Brings the commits of the branch `lab/day008-sides` into the branch you are on (stopping on conflict when both branches modified `lab/day008.txt`)
 65. `git merge --abort` - Stops a merge that hit a conflict and puts everything back the way it was before the merge
 66. `git status` - Tells you which branch you are on and lists files in three groups: staged (green, will go into the next commit), changed but not staged (red) and untracked (new files Git does not know yet)
-67. `git restore --theirs lab/day008.txt` - Fills `lab/day008.txt` with the version from the branch you are bringing in (`--theirs`), dropping your side of the conflict
+67. `git restore --theirs lab/day008.txt` - Fills `lab/day008.txt` with the version from the branch you are bringing in (`--theirs`), dropping your side of the conflict (`--ours` keeps your current branch side)
 68. `cat lab/day008.txt` - Prints the whole content of `lab/day008.txt` in the terminal
 69. `git branch -d lab/day008-sides` - Deletes the branch name `lab/day008-sides` on your laptop
 
@@ -141,7 +141,7 @@ Quick notes on the commands I actually used so I don't have to guess later.
 91. `git stash` - Takes your uncommitted changes to tracked files, saves them on a shelf, and makes your folder clean again
 92. `git status -s` - Lists each changed file on one line with a two-letter code: `??` new and not tracked, `A` added, `M` modified, `D` deleted
 93. `git stash pop` - Puts the newest stash back into your files and removes it from the shelf
-94. `git stash push -u -m "day 010: both files"` - Shelves your changes, including new untracked files (`-u`), with a label (`-m`) so you know what it was
+94. `git stash push -u -m "day 010: both files"` - Shelves your changes, including new untracked files (`-u` / `--include-untracked`), with a label (`-m`) so you know what it was
 95. `git stash list` - Lists your stashes, newest as `stash@{0}`
 96. `git stash show -p` - Shows the full changes (`-p` = patch) saved in the newest stash
 97. `git stash apply` - Puts the newest stash back into your files but keeps it on the shelf too
@@ -183,3 +183,18 @@ Quick notes on the commands I actually used so I don't have to guess later.
 123. `git add . && git commit -m "feat(week02): add opening hours"` - Stages and commits `projects/week02/opening-hours.txt` while the 4th dish draft is stashed
 124. `git stash pop && git add . && git commit -m "feat(week02): add the fourth dish from the stash"` - Restores the stashed 4th dish draft, removes it from the stash stack, adds its price, and commits it
 125. `mkdir -p notes && code notes/week02-project.md && git add notes/week02-project.md && git commit -m "docs(notes): week 02 project notes"` - Opens `notes/week02-project.md` in VS Code to document what was built, commands needed, and lessons learned, then stages and commits it
+
+---
+
+## Day 13 — Week 2 review: Conflicts and the stash
+
+126. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the latest remote changes before starting the Week 2 review
+127. `mkdir -p notes && code notes/week02-review.md` - Creates the `notes` folder if needed (`-p`) and opens `notes/week02-review.md` in VS Code
+128. `git add notes/week02-review.md && git commit -m "docs(review): week 02 summary"` - Stages and commits the Week 2 summary covering merge conflicts and `git stash` in `notes/week02-review.md`
+129. `git add notes/week02-review.md && git commit -m "docs(review): answer the week 02 self-check questions"` - Stages and commits the no-notes self-check answers and verified corrections for Week 2
+130. `code cheatsheet.md` - Opens `cheatsheet.md` in VS Code to organize Week 2 commands cleanly without duplicates
+131. `git add cheatsheet.md && git commit -m "docs(cheatsheet): tidy week 02 commands"` - Stages and commits the tidied Week 2 cheatsheet entries
+132. `git add notes/week02-review.md && git commit -m "docs(review): week 02 mistakes and fixes"` - Stages and commits the logged mistakes and exact recovery commands from Week 2
+133. `git add notes/week02-review.md && git commit -m "docs(review): plan week 03"` - Stages and commits the Week 3 plan for "The undo toolbox"
+134. `echo "- Day 013: week 2 review" >> log.md && git add log.md && git commit -m "chore(log): complete day 013"` - Appends Day 13 to `log.md`, stages it, and commits the completion line
+135. `git push` - Pushes all Week 2 review commits up to `origin/main` so today's contribution appears on GitHub

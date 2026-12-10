@@ -1,5 +1,5 @@
 Week 02 review in git-daily-practice
-Date - 29/11/2026
+Date - 10/12/2026
 
 The Week - Conflicts and the stash
 
