@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 13 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 10/12/2026  
+Day 1 – Day 14 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 11/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -198,3 +198,23 @@ Quick notes on the commands I actually used so I don't have to guess later.
 133. `git add notes/week02-review.md && git commit -m "docs(review): plan week 03"` - Stages and commits the Week 3 plan for "The undo toolbox"
 134. `echo "- Day 013: week 2 review" >> log.md && git add log.md && git commit -m "chore(log): complete day 013"` - Appends Day 13 to `log.md`, stages it, and commits the completion line
 135. `git push` - Pushes all Week 2 review commits up to `origin/main` so today's contribution appears on GitHub
+
+---
+
+## Day 14 — Amend: fix your last commit
+
+136. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the latest remote changes before starting
+137. `echo "first version" > lab/day014.txt && git add lab/day014.txt && git commit -m "feat(lab): add amend pratice file"` - Creates `lab/day014.txt` with `"first version"`, stages it, and commits it with a typo in the message on purpose (`pratice`) to fix with amend
+138. `git commit --amend -m "feat(lab): add amend practice file"` - Replaces the last commit with a new one that has the corrected message (`--amend` rewrites the latest commit, so it gets a new hash)
+139. `git log --oneline -1` - Shows only the latest commit on one line (short hash + message) to check that the message is fixed
+140. `echo "helper" > lab/day014-helper.txt` - Writes `"helper"` into `lab/day014-helper.txt`, the file that was "forgotten" in the last commit (`>` creates the file, or replaces what it had)
+141. `git add lab/day014-helper.txt && git commit --amend --no-edit` - Stages the forgotten file and adds it to the last commit, keeping the same message (`--no-edit` = don't open the editor or change the message)
+142. `git show --stat --oneline HEAD` - Shows the latest commit (`HEAD`) on one line plus the list of files it changed with line counts (`--stat`), proving both `day014.txt` and `day014-helper.txt` are in one commit
+143. `echo "second version" >> lab/day014.txt && git commit -am "feat(lab): update amend practice file"` - Appends (`>>`) `"second version"` to `lab/day014.txt`, then stages and commits the tracked change in one step (`-am`) as a normal new commit
+144. `echo "amend only before you push" > lab/day014-rule.txt && git add lab/day014-rule.txt && git commit -m "docs(lab): write the amend rule"` - Writes the rule into a new file, stages it (`git add` is needed because `-a` skips untracked files), and commits it
+145. `mkdir -p notes && code notes/day014.md` - Creates the `notes` folder if needed (`-p`) and opens `notes/day014.md` in VS Code
+146. `git add notes/day014.md && git commit -m "docs(notes): day 014 - Amend"` - Stages and commits today's notes, including why the hash changes after an amend
+147. `code cheatsheet.md` - Opens `cheatsheet.md` in VS Code to record Day 14 commands
+148. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 014 commands"` - Stages and commits the updated cheatsheet
+149. `echo "- Day 014: Amend" >> log.md && git add log.md && git commit -m "chore(log): complete day 014"` - Appends Day 14 to `log.md`, stages it, and commits the completion line
+150. `git push` - Pushes all Day 14 commits up to `origin/main` so today's contribution appears on GitHub (the amended commit was never pushed before, so a normal push works)
