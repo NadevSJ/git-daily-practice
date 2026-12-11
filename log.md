@@ -13,3 +13,4 @@
 - Day 012: mini-project
 - Day 013: week 2 review
 - Day 014: Amend
+- Milestone: 200 contributions
