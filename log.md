@@ -14,3 +14,4 @@
 - Day 013: week 2 review
 - Day 014: Amend
 - Milestone: 200 contributions
+- Day 015: Revert
