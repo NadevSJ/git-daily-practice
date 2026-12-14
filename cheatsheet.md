@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 14 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 11/12/2026  
+Day 1 – Day 15 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 14/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -218,3 +218,19 @@ Quick notes on the commands I actually used so I don't have to guess later.
 148. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 014 commands"` - Stages and commits the updated cheatsheet
 149. `echo "- Day 014: Amend" >> log.md && git add log.md && git commit -m "chore(log): complete day 014"` - Appends Day 14 to `log.md`, stages it, and commits the completion line
 150. `git push` - Pushes all Day 14 commits up to `origin/main` so today's contribution appears on GitHub (the amended commit was never pushed before, so a normal push works)
+
+---
+
+## Day 15 — Revert: undo a commit that is already pushed
+
+151. `echo "good line" > lab/day015.txt` - Writes `"good line"` into `lab/day015.txt` (`>` creates the file, or replaces what it had)
+152. `git add lab/day015.txt` - Puts the current version of `lab/day015.txt` into the staging area, the box for your next commit
+153. `git commit -m "feat(lab): add revert practice file"` - Saves what is staged as a commit with the message `"feat(lab): add revert practice file"`
+154. `echo "bad line" >> lab/day015.txt` - Adds the line `"bad line"` to the end of `lab/day015.txt` (`>>` keeps what is there)
+155. `git commit -am "feat(lab): add a line that turns out wrong"` - Stages every changed tracked file and commits it in one step (`-am`) with the message `"feat(lab): add a line that turns out wrong"`
+156. `git push` - Sends the commits you made on this branch to the same branch on GitHub
+157. `git revert HEAD --no-edit` - Makes a new commit that does the exact opposite of your latest commit (`HEAD`), keeping existing commit history intact without opening an editor (`--no-edit`)
+158. `cat lab/day015.txt` - Prints the whole content of `lab/day015.txt` in the terminal
+159. `git log --oneline -3` - Shows the history: one line per commit (short ID and message), only the latest 3 commits
+160. `echo "better line" >> lab/day015.txt && git commit -am "feat(lab): add the corrected line"` - Appends `"better line"` (`>>`) to `lab/day015.txt`, stages the tracked change, and commits it as a normal new commit (`-am`)
+161. `mkdir -p notes && code notes/day015.md && git add notes/day015.md && git commit -m "docs(notes): day 015 - Revert" && code cheatsheet.md && git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 015 commands" && echo "- Day 015: Revert" >> log.md && git add log.md && git commit -m "chore(log): complete day 015" && git push` - Creates `notes/day015.md`, updates `cheatsheet.md` and `log.md`, commits each step cleanly, and pushes all Day 15 commits up to GitHub (`origin`)
