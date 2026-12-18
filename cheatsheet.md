@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 15 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 14/12/2026  
+Day 1 – Day 16 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 02/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -234,3 +234,32 @@ Quick notes on the commands I actually used so I don't have to guess later.
 159. `git log --oneline -3` - Shows the history: one line per commit (short ID and message), only the latest 3 commits
 160. `echo "better line" >> lab/day015.txt && git commit -am "feat(lab): add the corrected line"` - Appends `"better line"` (`>>`) to `lab/day015.txt`, stages the tracked change, and commits it as a normal new commit (`-am`)
 161. `mkdir -p notes && code notes/day015.md && git add notes/day015.md && git commit -m "docs(notes): day 015 - Revert" && code cheatsheet.md && git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 015 commands" && echo "- Day 015: Revert" >> log.md && git add log.md && git commit -m "chore(log): complete day 015" && git push` - Creates `notes/day015.md`, updates `cheatsheet.md` and `log.md`, commits each step cleanly, and pushes all Day 15 commits up to GitHub (`origin`)
+
+---
+
+## Day 16 — Reset: three strengths
+
+162. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the newest `main` changes before starting so I don't work on a stale copy or hit a rejected push
+163. `echo "v1" > lab/day016.txt` - Writes `"v1"` into `lab/day016.txt` (`>` creates the file or overwrites anything already there)
+164. `git add lab/day016.txt` - Stages `lab/day016.txt` into the index (staging area) so it is included in the next snapshot
+165. `git commit -m "feat(lab): add reset practice file"` - Records the staged baseline commit for `lab/day016.txt` with a clear Conventional Commits message
+166. `echo "v2" >> lab/day016.txt` - Appends (`>>`) `"v2"` to the end of `lab/day016.txt` while keeping `"v1"`
+167. `git commit -am "feat(lab): try soft reset"` - Stages modified tracked files and commits them in one step (`-am`), giving me a commit to test `--soft` reset against
+168. `git reset --soft HEAD~1` - Moves the current branch pointer (`main`) back one commit to `HEAD~1` while keeping all changes from that commit **staged** in the index (great for redoing the commit message or combining edits)
+169. `git status -s` - Shows a compact one-line status (`M lab/day016.txt`) so I can verify the changes are still staged after the soft reset
+170. `git commit -m "feat(lab): redo commit after soft reset"` - Commits the still-staged changes as a fresh commit with a clean message
+171. `echo "v3" >> lab/day016.txt` - Appends (`>>`) `"v3"` to `lab/day016.txt` to set up the mixed reset test
+172. `git commit -am "feat(lab): try mixed reset"` - Stages and commits the `"v3"` change in one step (`-am`)
+173. `git reset HEAD~1` - Runs the default `--mixed` reset: moves `main` back one commit to `HEAD~1` and **unstages** the changes into the working directory so I can inspect, re-stage selectively, or split them
+174. `git status -s` - Confirms `lab/day016.txt` is back in the working tree as unstaged (`M` in the working-tree column) after the mixed reset
+175. `git commit -am "feat(lab): redo commit after mixed reset"` - Re-stages and commits the `"v3"` edit as a new commit after verifying it
+176. `echo "v4 mistake" >> lab/day016.txt` - Appends `"v4 mistake"` to `lab/day016.txt` to simulate a throwaway commit for the `--hard` reset drill
+177. `git commit -am "feat(lab): temporary commit for hard reset"` - Commits the temporary `"v4 mistake"` line so I can practice discarding a commit and later recovering it with `reflog`
+178. `git reset --hard HEAD~1` - Moves `main` back to `HEAD~1` **and** overwrites both the staging area and working directory to match it—discarding the `"v4 mistake"` commit from the branch and file (still recoverable locally via `git reflog` until pruned)
+179. `cat lab/day016.txt` - Prints `lab/day016.txt` to confirm it reverted cleanly back to `v1`, `v2`, and `v3`
+180. `mkdir -p notes && code notes/day016.md` - Creates the `notes` folder if needed (`-p`) and opens `notes/day016.md` in VS Code to write Day 16 reflections and the `git reset --hard` / `reflog` answer
+181. `git add notes/day016.md && git commit -m "docs(notes): day 016 - Reset"` - Stages and commits the completed Day 16 notes
+182. `code cheatsheet.md` - Opens `cheatsheet.md` in VS Code so Day 16 commands can be appended in sequence without renumbering earlier entries
+183. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 016 commands"` - Stages and commits the updated `cheatsheet.md`
+184. `echo "- Day 016: Reset" >> log.md && git add log.md && git commit -m "chore(log): complete day 016"` - Appends Day 16 to `log.md`, stages it, and commits the daily completion line
+185. `git push` - Pushes all Day 16 commits from local `main` to `origin/main` so the GitHub contribution graph turns green
