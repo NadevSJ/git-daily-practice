@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 16 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 02/12/2026  
+Day 1 – Day 17 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 03/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -263,3 +263,28 @@ Quick notes on the commands I actually used so I don't have to guess later.
 183. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 016 commands"` - Stages and commits the updated `cheatsheet.md`
 184. `echo "- Day 016: Reset" >> log.md && git add log.md && git commit -m "chore(log): complete day 016"` - Appends Day 16 to `log.md`, stages it, and commits the daily completion line
 185. `git push` - Pushes all Day 16 commits from local `main` to `origin/main` so the GitHub contribution graph turns green
+
+---
+
+## Day 17 — Reflog: the safety net
+
+186. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the newest `main` changes before starting so I don't work on a stale copy or hit a rejected push
+187. `echo "important work" > lab/day017.txt && git add lab/day017.txt && git commit -m "feat(lab): add work that will get lost"` - Creates `lab/day017.txt`, stages it, and commits it as a test commit (`b1affa4` in my run) that I will intentionally drop with a hard reset
+188. `git reset --hard HEAD~1` - Moves `main` back one commit and wipes the staging area and working tree back to `HEAD~1`, making `lab/day017.txt` disappear from the branch and folder
+189. `git reflog -4` - Prints the last 4 recorded movements of `HEAD` on this laptop (newest first: commits, checkouts, resets, merges) so I can see the exact commit/state before the reset
+190. `git reset --hard HEAD@{1}` - Jumps `main`, the index, and the working tree back to where `HEAD` was one move ago (`HEAD@{1}`), undoing the hard reset and bringing back the commit
+191. `ls lab/day017.txt` - Checks whether `lab/day017.txt` exists on disk after the recovery (prints the filename if restored, or `No such file or directory` if still missing)
+192. `git switch -c lab/day017-lost` - Creates a new branch named `lab/day017-lost` from the current commit and switches onto it so I can test rescuing a force-deleted branch
+193. `echo "branch work" > lab/day017-branch.txt && git add lab/day017-branch.txt && git commit -m "feat(lab): add work on a branch that will be deleted"` - Creates, stages, and commits a file on `lab/day017-lost` that has not been merged into `main`
+194. `git switch main && git branch -D lab/day017-lost` - Switches back to `main` and force-deletes (`-D`) `lab/day017-lost` even though its commit wasn't merged—removing the branch name, not the commit object itself
+195. `git reflog -3` - Shows the last 3 `HEAD` moves so I can find the entry right before switching/deleting (the commit snapshot before `checkout: moving from lab/day017-lost to main`)
+196. `git branch lab/day017-lost HEAD@{1}` - Recreates the `lab/day017-lost` branch pointer at the recorded reflog state so Git holds onto that commit again (note: in my Bash run, double-check `git reflog -3` first so `HEAD@{1}` points to the exact commit SHA rather than a checkout entry if needed)
+197. `git merge lab/day017-lost` - Merges the rescued `lab/day017-lost` branch back into `main` (fast-forwarding when `main` hasn't diverged, bringing `lab/day017-branch.txt` back)
+198. `git branch -d lab/day017-lost` - Safely deletes (`-d`) the temporary rescue branch once its commits are merged into `main`
+199. `echo "reflog remembers every move of HEAD for about 90 days" > lab/day017-rule.txt && git add lab/day017-rule.txt && git commit -m "docs(lab): write the reflog rule"` - Records the local reflog retention rule in `lab/day017-rule.txt` and commits it to `main`
+200. `mkdir -p notes && code notes/day017.md` - Creates `notes` if needed (`-p`) and opens `notes/day017.md` in VS Code to document today's commands and the `HEAD@{1}` explanation
+201. `git add notes/day017.md && git commit -m "docs(notes): day 017 - Reflog"` - Stages and commits the completed Day 17 notes
+202. `code cheatsheet.md` - Opens `cheatsheet.md` in VS Code so Day 17 commands continue sequentially (186–205) after Day 16
+203. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 017 commands"` - Stages and commits the updated `cheatsheet.md`
+204. `echo "- Day 017: Reflog" >> log.md && git add log.md && git commit -m "chore(log): complete day 017"` - Appends Day 17 to `log.md`, stages it, and commits the completion line
+205. `git push` - Pushes all Day 17 commits from local `main` to `origin/main` so the contribution shows on GitHub
