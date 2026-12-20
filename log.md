@@ -17,3 +17,4 @@
 - Day 015: Revert
 - Day 016: Reset
 - Day 017: Reflog
+- Day 018: drill day
