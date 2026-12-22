@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 17 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 03/12/2026  
+Day 1 – Day 19 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 22/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -288,3 +288,40 @@ Quick notes on the commands I actually used so I don't have to guess later.
 203. `git add cheatsheet.md && git commit -m "docs(cheatsheet): add day 017 commands"` - Stages and commits the updated `cheatsheet.md`
 204. `echo "- Day 017: Reflog" >> log.md && git add log.md && git commit -m "chore(log): complete day 017"` - Appends Day 17 to `log.md`, stages it, and commits the completion line
 205. `git push` - Pushes all Day 17 commits from local `main` to `origin/main` so the contribution shows on GitHub
+
+---
+
+## Day 18 — Undo toolbox drill: zero-look recall
+
+206. `cd ~/projects/git-daily-practice && git pull` - Moves into the `git-daily-practice` repository and pulls the latest remote `main` commits before starting the Day 18 recall drill
+207. `mkdir -p drills && code drills/day018-undo.md` - Creates `drills` if missing (`-p`) and opens `drills/day018-undo.md` in VS Code so I can write the Week 3 undo commands (`--amend`, `revert`, `reset --soft/--mixed/--hard`, `reflog`) from memory without peeking
+208. `git add drills/day018-undo.md && git commit -m "docs(drill): recall week 03 undo commands from memory"` - Stages and commits my first zero-look recall draft of the Week 3 undo commands
+209. `git add drills/day018-undo.md && git commit -m "fix(drill): correct flag order and safety notes"` - Stages and commits the corrected recall notes after checking flags (`--no-edit`, `-u`, `HEAD~2`, `HEAD@{1}`) against the reference
+210. `git log --oneline -5` - Prints the last 5 commits on compact single lines so I can double-check my history before pushing the drill
+211. `echo "- Day 018: undo drill" >> log.md && git add log.md && git commit -m "chore(log): complete day 018"` - Appends Day 18 to `log.md`, stages it, and commits the completion line
+212. `git push` - Pushes the Day 18 drill commits from local `main` to `origin/main` so the contribution registers on GitHub
+
+---
+
+## Day 19 — Week 03 mini-project: fix four mistakes without panic
+
+213. `cd ~/projects/git-daily-practice && git pull` - Moves into `git-daily-practice` and pulls the newest `main` state so I start from a clean, up-to-date branch
+214. `mkdir -p projects/week03 && echo "Pancake recipe" > projects/week03/recipe.txt` - Creates the `projects/week03` folder (`-p`, which prevents the `No such file or directory` error I hit earlier) and writes the starting recipe file
+215. `git add . && git commit -m "feat(week03): add recip file"` - Stages the new file and commits it with an intentional typo (`recip`) so I have a real message mistake to fix
+216. `git commit --amend -m "feat(week03): add recipe file"` - Replaces the last commit in place with the corrected message (new commit hash, no extra "oops" commit in history)
+217. `echo "- 1 cup of salt" >> projects/week03/recipe.txt && git commit -am "feat(week03): add wrong ingredient"` - Appends (`>>`) a bad ingredient line to `recipe.txt`, stages the tracked change, and commits it (`-am`)
+218. `git push` - Pushes the mistake commit to `origin/main` so it is public on GitHub and cannot be safely rewritten
+219. `git revert HEAD --no-edit && git push` - Creates a new inverse commit that cancels the wrong ingredient without opening an editor (`--no-edit`), then pushes the safe undo to `origin/main`
+220. `echo "Step 1: Mix flour and milk" >> projects/week03/recipe.txt && git commit -am "feat(week03): step 1"` - Appends step 1 and commits it as the first tiny commit
+221. `echo "Step 2: Add eggs" >> projects/week03/recipe.txt && git commit -am "feat(week03): step 2"` - Appends step 2 and commits it as the second tiny commit
+222. `echo "Step 3: Cook on pan" >> projects/week03/recipe.txt && git commit -am "feat(week03): step 3"` - Appends step 3 and commits it as the third tiny commit
+223. `git reset --soft HEAD~2` - Moves `HEAD` back two commits to `step 1` while keeping the combined changes from `step 2` and `step 3` **staged** in the index
+224. `git commit -m "feat(week03): add steps 2 and 3 as one commit"` - Commits the staged changes as a single clean snapshot on top of `step 1`
+225. `echo "Reflog saved my commit after a hard reset." > projects/week03/reflog-note.txt && git add . && git commit -m "docs(week03): write how reflog saved the commit"` - Creates, stages, and commits `reflog-note.txt` so there is a commit to intentionally drop and recover
+226. `git reset --hard HEAD~1` - Drops the latest commit and resets both staging and the working tree back one step (discarding `reflog-note.txt` from the branch)
+227. `git reflog -n 5` - Shows the last 5 `HEAD` movements so I can locate the exact commit entry before the hard reset
+228. `git reset --hard HEAD@{1}` - Restores `main`, the index, and the working tree back to the reflog snapshot right before the reset, bringing `reflog-note.txt` back
+229. `mkdir -p notes && code notes/week03-project.md && git add notes/week03-project.md && git commit -m "docs(notes): week 03 project notes"` - Opens `notes/week03-project.md` in VS Code to document what I built, commands needed, and lessons learned, then stages and commits it
+230. `code cheatsheet.md && git add cheatsheet.md && git commit -m "docs(cheatsheet): add week 03 project commands"` - Opens `cheatsheet.md` to append the numbered Week 3 project commands (206–232), then stages and commits it
+231. `echo "- Day 019: mini-project" >> log.md && git add log.md && git commit -m "chore(log): complete day 019"` - Appends Day 19 to `log.md`, stages it, and commits the completion line
+232. `git push` - Pushes all Day 19 commits from local `main` to `origin/main` so today's green square lights up on GitHub
