@@ -1,0 +1,1 @@
+Reflog saved my commit after a hard reset.
