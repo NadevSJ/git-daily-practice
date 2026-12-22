@@ -2,4 +2,8 @@ Pancake recipe
 HEAD
 - 1 cup of salt
 Step 1: Mix flour and milk
+HEAD
 99a1a13 (feat(week03): step 1)
+Step 2: Add eggs
+Step 3: Cook on pan
+1e412c9 (feat(week03): add steps 2 and 3 as one commit)
