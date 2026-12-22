@@ -18,3 +18,4 @@
 - Day 016: Reset
 - Day 017: Reflog
 - Day 018: drill day
+- Day 019: mini-project
