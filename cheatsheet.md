@@ -1,7 +1,7 @@
 # My Git Cheatsheet
 
-Day 1 – Day 19 in `git-daily-practice`  
-Started: 18/11/2026 | Updated: 22/12/2026  
+Day 1 – Day 20 in `git-daily-practice`  
+Started: 18/11/2026 | Updated: 06/12/2026  
 Quick notes on the commands I actually used so I don't have to guess later.
 
 ---
@@ -325,3 +325,18 @@ Quick notes on the commands I actually used so I don't have to guess later.
 230. `code cheatsheet.md && git add cheatsheet.md && git commit -m "docs(cheatsheet): add week 03 project commands"` - Opens `cheatsheet.md` to append the numbered Week 3 project commands (206–232), then stages and commits it
 231. `echo "- Day 019: mini-project" >> log.md && git add log.md && git commit -m "chore(log): complete day 019"` - Appends Day 19 to `log.md`, stages it, and commits the completion line
 232. `git push` - Pushes all Day 19 commits from local `main` to `origin/main` so today's green square lights up on GitHub
+
+---
+
+## Day 20 — Week 3 review: The undo toolbox
+
+233. `cd ~/projects/git-daily-practice && git pull` - Moves into `git-daily-practice` and pulls the latest `origin/main` changes before starting the Week 3 review so I work on a current branch
+234. `mkdir -p notes && code notes/week03-review.md` - Creates the `notes` directory if missing (`-p`) and opens `notes/week03-review.md` in VS Code to write the Week 3 review
+235. `git add notes/week03-review.md && git commit -m "docs(review): week 03 summary"` - Stages and commits the Week 3 summary in `notes/week03-review.md` covering Days 014–017 (`--amend`, `revert`, `reset`, `reflog`)
+236. `git add notes/week03-review.md && git commit -m "docs(review): answer the week 03 self-check questions"` - Stages and commits the zero-look self-check answers and verified corrections (hash recalculation on amend, safe public revert vs. reset, `--hard HEAD~1` vs. `reflog`, and `HEAD@{1}`)
+237. `code cheatsheet.md` - Opens `cheatsheet.md` in VS Code so Week 3 undo commands can be reviewed, deduplicated, and extended through Day 20
+238. `git add cheatsheet.md && git commit -m "docs(cheatsheet): tidy week 03 commands"` - Stages and commits the tidied Week 3 cheatsheet entries (keeping numbering continuous with no duplicates)
+239. `git add notes/week03-review.md && git commit -m "docs(review): week 03 mistakes and fixes"` - Stages and commits the Week 3 mistakes table and exact recovery commands
+240. `git add notes/week03-review.md && git commit -m "docs(review): plan week 04"` - Stages and commits the Week 4 plan focused on reading history (`git log`, `git show`, `git blame`, `git bisect`)
+241. `echo "- Day 020: week 3 review" >> log.md && git add log.md && git commit -m "chore(log): complete day 020"` - Appends Day 20 to `log.md`, stages it, and commits the completion line
+242. `git push` - Pushes all Day 20 review commits from local `main` to `origin/main` so today's green square lights up on [GitHub](https://github.com/NadevSJ)
