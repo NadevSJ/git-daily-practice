@@ -19,3 +19,4 @@
 - Day 017: Reflog
 - Day 018: drill day
 - Day 019: mini-project
+- Day 020: week 3 review
