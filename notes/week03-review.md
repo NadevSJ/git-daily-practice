@@ -30,6 +30,8 @@ The Week - The undo toolbox
    3. Mistake - Accidentally dropping a commit and its working-tree changes with a hard reset before checking `git reflog`. | Fix - `git reflog -4` && `git reset --hard HEAD@{1}`
 
 4. Plan for week 04 - Reading history
-   1. Master targeted history inspection and root-cause diffing using `git log --oneline --graph --decorate`, `git log -n <k> --stat`, `git log -p -S "<string>"` / `-L`, `git show <hash>`, and `git blame` / `git log -S` to trace when and why lines changed.
-   2. Eliminate mix-ups between `git revert` (safe public undo commit) vs. `git reset --soft` / `--mixed` / `--hard` (local pointer/index/worktree moves), and between `HEAD~1` (parent in graph) vs. `HEAD@{1}` (previous reflog entry).
-   3. Practise bisecting regressions (`git bisect`) and comparing branches/ranges (`git diff main..HEAD`, `git log main..HEAD --oneline`) before opening pull requests.
+   1. Read branch graphs and commit summaries fluently with `git log --oneline --graph --decorate -15`, `git log -n 5 --stat`, and `git show <hash>` so I can tell immediately how features merged into `main`.
+   2. Trace exact line and string introductions across history using `git blame <file>`, `git log -p -S "<string>"`, and `git diff main..HEAD` before opening pull requests.
+   3. Keep undo vs. inspection commands strictly separated: never mix up `git revert` (safe public undo commit) with `git reset --soft/--mixed/--hard` (local pointer/index/worktree moves), or `HEAD~1` (DAG parent) with `HEAD@{1}` (reflog entry).
+   4. Practice isolating regressions deterministically with `git bisect start`, `git bisect bad`, and `git bisect good <sha>` (plus `git bisect reset`).
+   5. Maintain the same clean daily rhythm—pull first, commit in small atomic steps, verify `git status` and LF/CRLF diffs, and push to [GitHub](https://github.com/NadevSJ) before logging in `log.md`.
